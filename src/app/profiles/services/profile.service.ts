@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProfileService {
-  private apiUrl: string = `${environment.serverBasePath}/profiles`;
+  private apiUrl: string = `http://localhost:8080/profile-service/api/v1/profiles`;
 
   constructor(private http: HttpClient) {}
 

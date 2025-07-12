@@ -66,7 +66,7 @@
         'Authorization': `Bearer ${token}`
       });
 
-      const userProfile$ = this.http.get<any>(`${environment.serverBasePath}/users/${userId}`, { headers }).pipe(
+      const userProfile$ = this.http.get<any>(`http://localhost:8080/iam-service/api/v1/users/${userId}`, { headers }).pipe(
         tap(userProfile => {
           this.userData = userProfile;
           this.currentRole = this.getRoleFromUser(userProfile); // Determina el rol del usuario
@@ -77,7 +77,7 @@
         })
       );
 
-      const profileData$ = this.http.get<any>(`${environment.serverBasePath}/profiles/me`, { headers }).pipe(
+      const profileData$ = this.http.get<any>(`http://localhost:8080/profile-service/api/v1/profiles/me`, { headers }).pipe(
         tap(profileData => {
           this.userData = { ...profileData, paymentMethods: this.currentRole === 'ROLE_SELLER' ? profileData.paymentMethods || [] : [] };
           this.imagePreview = profileData.image;
@@ -88,7 +88,7 @@
         })
       );
 
-      const subscriptionData$ = this.http.get<any>(`${environment.serverBasePath}/subscription/me`, { headers }).pipe(
+      const subscriptionData$ = this.http.get<any>(`http://localhost:8080/payment-service/api/v1/subscription/me`, { headers }).pipe(
         tap(subscription => {
           this.subscriptionData = subscription;
         }),
@@ -103,7 +103,7 @@
           switchMap(() => subscriptionData$),
           switchMap(() => {
             if (this.currentRole === 'ROLE_MECHANIC') {
-              return this.http.get<any[]>(`${environment.serverBasePath}/reviews/me`, { headers }).pipe(
+              return this.http.get<any[]>(`http://localhost:8080/interaction-service/api/v1/reviews/me`, { headers }).pipe(
                 switchMap(reviews => {
                   if (!reviews || reviews.length === 0) {
                     this.recentReviews = [];
@@ -131,7 +131,7 @@
                 catchError(() => of([]))
               );
             } else if (this.currentRole === 'ROLE_BUYER') {
-              return this.http.get<any[]>(`${environment.serverBasePath}/favorites/my-favorites`, { headers }).pipe(
+              return this.http.get<any[]>(`http://localhost:8080/interaction-service/api/v1/favorites/my-favorites`, { headers }).pipe(
                 tap(favorites => {
                   if (favorites && favorites.length > 0) {
                     this.recentFavorites = favorites.slice(-3).reverse();
@@ -232,14 +232,14 @@
         phone: this.userData.phone
       };
 
-      this.http.put<any>(`${environment.serverBasePath}/profiles/me/edit`, profileUpdateData, { headers })
+      this.http.put<any>(`http://localhost:8080/profile-service/api/v1/profiles/me/edit`, profileUpdateData, { headers })
         .pipe(
           switchMap(() => {
             if (this.currentRole === 'ROLE_SELLER') {
               const deleteRequests = this.userData.paymentMethods
                 .filter((method: PaymentMethod) => method.markedForDeletion && method.id)
                 .map((method: PaymentMethod) =>
-                  this.http.delete<any>(`${environment.serverBasePath}/profiles/me/payment-methods/delete/${method.id}`, { headers })
+                  this.http.delete<any>(`http://localhost:8080/profile-service/api/v1/profiles/me/payment-methods/delete/${method.id}`, { headers })
                     .pipe(
                       catchError(error => {
                         this.snackBar.open(`Error deleting payment method with id ${method.id}`, 'Close', { duration: 3000 });
@@ -252,7 +252,7 @@
                 .filter((method: PaymentMethod) => !method.markedForDeletion)
                 .map((method: PaymentMethod) => {
                   if (method.id) {
-                    return this.http.put<any>(`${environment.serverBasePath}/profiles/me/payment-methods/edit/${method.id}`, method, { headers })
+                    return this.http.put<any>(`http://localhost:8080/profile-service/api/v1/profiles/me/payment-methods/edit/${method.id}`, method, { headers })
                       .pipe(
                         catchError(error => {
                           this.snackBar.open(`Error updating payment method with id ${method.id}`, 'Close', { duration: 3000 });
@@ -260,7 +260,7 @@
                         })
                       );
                   } else {
-                    return this.http.put<any>(`${environment.serverBasePath}/profiles/me/payment-methods/add`, method, { headers })
+                    return this.http.put<any>(`http://localhost:8080/profile-service/api/v1/profiles/me/payment-methods/add`, method, { headers })
                       .pipe(
                         catchError(error => {
                           this.snackBar.open('Error adding payment method', 'Close', { duration: 3000 });
@@ -280,7 +280,7 @@
               return of([]);
             }
           }),
-          switchMap(() => this.http.get<any>(`${environment.serverBasePath}/profiles/me`, { headers })),
+          switchMap(() => this.http.get<any>(`http://localhost:8080/profile-service/api/v1/profiles/me`, { headers })),
           tap(profileData => {
             this.userData = { ...profileData };
             this.imagePreview = profileData.image;

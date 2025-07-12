@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class CarService {
-  private apiUrl: string = `${environment.serverBasePath}/vehicle`;
+  private apiUrl: string = `http://localhost:8080/vehicle-service/api/v1/vehicle`;
 
   constructor(private http: HttpClient) {}
 

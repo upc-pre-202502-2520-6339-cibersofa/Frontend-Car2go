@@ -7,7 +7,7 @@ import {HttpClient} from "@angular/common/http";
   providedIn: 'root',
 })
 export class TransactionService {
-  private apiUrl: string = `${environment.serverBasePath}/transaction`;
+  private apiUrl: string = `http://localhost:8080/subscription-service/api/v1/transaction`;
 
   constructor(private http: HttpClient) {}
 

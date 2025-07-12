@@ -68,7 +68,7 @@ export class CarListingFormComponent implements OnInit {
       'Authorization': `Bearer ${token}`
     });
 
-    this.http.get<any>(`${environment.serverBasePath}/profiles/me`, { headers })
+    this.http.get<any>(`http://localhost:8080/profile-service/api/v1/profiles/me`, { headers })
       .pipe(
         tap(profileData => {
           this.userData = profileData;

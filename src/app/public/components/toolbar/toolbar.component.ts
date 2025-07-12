@@ -47,13 +47,13 @@ export class ToolbarComponent implements OnInit {
     });
 
     forkJoin({
-      userProfile: this.http.get<any>(`${environment.serverBasePath}/users/${userId}`, { headers }).pipe(
+      userProfile: this.http.get<any>(`http://localhost:8080/iam-service/api/v1/users/${userId}`, { headers }).pipe(
         catchError(error => {
           console.error('Error fetching user profile:', error);
           return of(null);
         })
       ),
-      profileData: this.http.get<any>(`${environment.serverBasePath}/profiles/me`, { headers }).pipe(
+      profileData: this.http.get<any>(`http://localhost:8080/profile-service/api/v1/profiles/me`, { headers }).pipe(
         catchError(error => {
           console.error('Error fetching profile data:', error);
           return of(null);

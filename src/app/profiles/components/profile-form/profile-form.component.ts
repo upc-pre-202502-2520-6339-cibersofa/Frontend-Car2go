@@ -18,7 +18,7 @@ export class ProfileFormComponent {
   userRole = localStorage.getItem('userRole');
   isFormValid = false;
 
-  private baseURL = environment.serverBasePath;
+  private baseURL = `http://localhost:8080/profile-service/api/v1`;
 
   profile = {
     firstName: '',

@@ -92,7 +92,7 @@ export class LoginComponent implements OnInit {
   }
 
   private checkUserProfile() {
-    return this.http.get<any>(`${this.baseURL}/profiles/me`, this.httpOptions).pipe(
+    return this.http.get<any>(`http://localhost:8080/profile-service/api/v1/profiles/me`, this.httpOptions).pipe(
       catchError(error => {
         this.snackBar.open('Error fetching user profile', 'Close', { duration: 3000 });
         return of(null);

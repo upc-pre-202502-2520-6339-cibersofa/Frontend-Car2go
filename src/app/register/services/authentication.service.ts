@@ -51,12 +51,12 @@ export class AuthenticationService {
   }
 
   signUp(signUpRequest: SignUpRequest): Observable<SignUpResponse> {
-    return this.http.post<SignUpResponse>(`${this.basePath}/authentication/sign-up`, signUpRequest, this.httpOptions);
+    return this.http.post<SignUpResponse>(`http://localhost:8080/iam-service/api/v1/authentication/sign-up`, signUpRequest, this.httpOptions);
   }
 
   signIn(signInRequest: SignInRequest): Observable<SignInResponse> {
     console.log(signInRequest);
-    return this.http.post<SignInResponse>(`${this.basePath}/authentication/sign-in`, signInRequest, this.httpOptions)
+    return this.http.post<SignInResponse>(`http://localhost:8080/iam-service/api/v1/authentication/sign-in`, signInRequest, this.httpOptions)
       .pipe(
         switchMap((response) => {
           this.signedIn.next(true);
@@ -74,7 +74,7 @@ export class AuthenticationService {
             'Authorization': `Bearer ${response.token}`
           });
 
-          return this.http.get<any>(`${this.basePath}/users/${response.id}`, { headers }).pipe(
+          return this.http.get<any>(`http://localhost:8080/iam-service/api/v1/users/${response.id}`, { headers }).pipe(
             tap((profile) => {
               const userRole = profile.roles && profile.roles.length > 0 ? profile.roles[0] : '';
               this.setUserRole(userRole);

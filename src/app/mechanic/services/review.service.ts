@@ -7,7 +7,7 @@ import {environment} from "../../../environments/environment";
   providedIn: 'root'
 })
 export class ReviewService {
-  private apiUrl: string = `${environment.serverBasePath}/reviews`;
+  private apiUrl: string = `http://localhost:8080/interaction-service/api/v1/reviews`;
 
   constructor(private http: HttpClient) {}
 

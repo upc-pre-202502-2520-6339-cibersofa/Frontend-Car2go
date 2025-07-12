@@ -48,7 +48,7 @@ export class RegisterComponent implements OnInit {
         this.router.navigate(['/login']);
       },
       error: (error) => {
-        console.error(`Error while signing up: ${error}`);
+        console.error(`Error while signing up: ${error.message()}`);
       }
     });
   }

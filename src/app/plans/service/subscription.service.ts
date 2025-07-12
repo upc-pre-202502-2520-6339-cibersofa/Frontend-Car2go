@@ -7,7 +7,7 @@ import {environment} from "../../../environments/environment";
   providedIn: 'root',
 })
 export class SubscriptionService {
-  private apiUrl: string = `${environment.serverBasePath}/subscription`;
+  private apiUrl: string = `http://localhost:8080/payment-service/api/v1/subscription`;
 
   constructor(private http: HttpClient) {}
 

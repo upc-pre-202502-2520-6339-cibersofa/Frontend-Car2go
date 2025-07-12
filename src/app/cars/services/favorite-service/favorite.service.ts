@@ -7,7 +7,7 @@ import {environment} from "../../../../environments/environment";
   providedIn: 'root'
 })
 export class FavoriteService {
-  private favoritesUrl: string = `${environment.serverBasePath}/favorites`;
+  private favoritesUrl: string = `http://localhost:8080/interaction-service/api/v1/favorites`;
 
   constructor(private http: HttpClient) {}
 
